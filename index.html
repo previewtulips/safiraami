@@ -1,0 +1,1394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e9e4da">
+
+<title>The Wedding of Abram and Michelle</title>
+
+<meta name="description" content="Saturday, February 27th 2027">
+
+<!-- Serif font dipilih untuk menyerupai tulisan pada contoh amplop. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- WHATSAPP PREVIEW -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Wedding of Abram and Michelle">
+<meta property="og:description" content="Saturday, February 27th 2027">
+<meta property="og:url" content="https://talitulip-s.my.canva.site/safira-and-steven">
+
+<meta property="og:image" content="https://talitulips-abram-and-michelle.netlify.app/wedding.png">
+<meta property="og:image:secure_url" content="https://talitulips-abram-and-michelle.netlify.app/wedding.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="280">
+<meta property="og:image:height" content="280">
+<meta property="og:image:alt" content="Abram and Michelle wedding invitation">
+
+<!-- SOCIAL PREVIEW -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The Wedding of Abram and Michelle">
+<meta name="twitter:description" content="Saturday, February 27th 2027">
+<meta name="twitter:image" content="https://talitulips-abram-and-michelle.netlify.app/wedding.png">
+
+<!-- BROWSER ICON -->
+<link rel="icon" type="image/png" href="./wedding.png">
+
+<style>
+@font-face {
+    font-family: Cinzel;
+    src: url('./Cinzel-Medium.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: #e9e4da;
+    color: #555542;
+    font-family: Cinzel, Georgia, serif;
+}
+
+img {
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* BACKDROP */
+
+.backdrop {
+    position: fixed;
+    inset: -45px;
+    overflow: hidden;
+    pointer-events: none;
+    filter: blur(30px) saturate(.8);
+}
+
+.backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #f6f0e52e;
+    backdrop-filter: blur(5px);
+}
+
+/* MAIN FRAME */
+
+.frame {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    overflow: hidden;
+    background: #e9e4da;
+    box-shadow: 0 0 90px #30143f20;
+}
+
+.stage {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    isolation: isolate;
+    transform-origin: center;
+    background: #e9e4da;
+    visibility: hidden;
+}
+
+.stage.is-ready {
+    visibility: visible;
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover {
+    position: absolute;
+    inset: 0;
+    background: #e9e4da;
+    z-index: 1;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: absolute;
+    left: 90px;
+    top: 1000px;
+    width: 900px;
+    height: 790px;
+    z-index: 3;
+    transform-origin: 50% 0;
+    transform: translateY(-970px) scale(3.1);
+    overflow: visible;
+}
+
+.behind {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: auto;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.intro-extension {
+    position: absolute;
+    left: -5px;
+    right: -5px;
+    top: -450px;
+    height: 570px;
+    z-index: 5;
+    pointer-events: none;
+    background-color: #e9e4da;
+    background-image: none;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 72%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        #000 0%,
+        #000 72%,
+        transparent 100%
+    );
+}
+
+/* FLAP */
+
+.flap {
+    position: absolute;
+    left: 0;
+    top: 15px;
+    width: 100%;
+    z-index: 5;
+    transform-origin: 50% 0;
+    transform: scaleY(1);
+}
+
+.flap img {
+    width: 100%;
+    height: auto;
+}
+
+.envelope.is-open .flap {
+    z-index: 2;
+}
+
+/* PAPER */
+
+.paper-mask {
+    position: absolute;
+    left: 35px;
+    right: 35px;
+    bottom: 28px;
+    height: 3200px;
+    overflow: hidden;
+    z-index: 3;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.card {
+    position: absolute;
+    left: 90px;
+    top: 2600px;
+    width: 650px;
+    height: auto;
+    transform: translateY(0);
+    filter: drop-shadow(0 8px 12px #35203c1c);
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+/* FRONT POCKET */
+
+.front {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
+
+/* NAMA TAMU PADA BAGIAN DEPAN AMPLOP
+   Ukuran di bawah mengikuti koordinat amplop asli (900px).
+   Posisi dan batas tinggi sengaja berada di atas hiasan renda. */
+
+.guest-recipient {
+    position: absolute;
+    left: 50%;
+    top: 158px;
+    width: 340px;
+    max-height: 100px;
+    transform: translateX(-50%);
+    z-index: 6;
+    pointer-events: none;
+    text-align: center;
+    color: #555542 !important;
+    font-family: Cinzel, Georgia, 'Times New Roman', serif;
+    font-weight: 500;
+    letter-spacing: 0.9px;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+.guest-intro {
+    display: block;
+    color: #555542 !important;
+    font-size: 15px;
+    line-height: 1;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.guest-name {
+    display: block;
+    width: 100%;
+    max-height: 72px;
+    margin-top: 0;
+    color: #555542 !important;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    text-wrap: balance;
+    font-size: 28px;
+    line-height: 1;
+}
+
+/* WAX SEAL */
+
+.seal {
+    position: absolute;
+    left: 50%;
+    top: 500px;
+    width: 144px;
+    margin-left: -72px;
+    padding: 0;
+    border: 0;
+    background: none;
+    z-index: 7;
+    cursor: pointer;
+    touch-action: manipulation;
+    filter: drop-shadow(0 4px 6px #351f3c26);
+}
+
+.seal img {
+    width: 100%;
+    height: auto;
+}
+
+.seal:disabled {
+    cursor: wait;
+}
+
+.seal:focus-visible {
+    outline: 2px solid #30143f;
+    outline-offset: 8px;
+    border-radius: 45%;
+}
+
+/* CONTINUE LINK */
+
+.continue-link {
+    position: absolute;
+    inset: 0;
+    z-index: 20;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+/* CONTINUE TEXT - TWO LINES */
+
+.continue-hint {
+    position: absolute;
+    left: 26px;
+    bottom: 25px;
+    z-index: 21;
+
+    margin: 0;
+    width: max-content;
+    text-align: left;
+
+    font-family: Cinzel, Georgia, serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: 0.8px;
+
+    color: #555542;
+    pointer-events: none;
+}
+
+.continue-hint span {
+    display: block;
+    white-space: nowrap;
+}
+
+.continue-link[hidden],
+.continue-hint[hidden] {
+    display: none !important;
+}
+
+.continue-link:focus-visible {
+    outline: 3px solid #30143f;
+    outline-offset: -5px;
+}
+
+/* STATUS MESSAGE */
+
+.status {
+    position: fixed;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 30;
+
+    max-width: 80vw;
+    width: max-content;
+    padding: 10px 16px;
+
+    background: #fffaf2ed;
+    color: #30143f;
+    border-radius: 5px;
+
+    text-align: center;
+    font: 15px/1.5 Georgia, serif;
+    pointer-events: none;
+}
+
+/* HIDE EMPTY STATUS */
+
+.status:empty {
+    display: none !important;
+}
+
+/* MUSIC BUTTON */
+
+.music-toggle {
+    position: fixed;
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    z-index: 40;
+
+    border: 1px solid #bda6c5;
+    border-radius: 30px;
+    padding: 11px 16px;
+
+    background: #fffaf2ed;
+    color: #30143f;
+
+    font: 13px Georgia, serif;
+    cursor: pointer;
+}
+
+.music-toggle[hidden] {
+    display: none !important;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .backdrop {
+        display: none;
+    }
+
+    .frame {
+        box-shadow: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div
+    class="backdrop"
+    aria-hidden="true"
+    inert>
+</div>
+
+<main class="frame">
+
+    <div class="stage">
+
+        <!-- BACKGROUND -->
+
+        <img
+            class="background"
+            src="./background.png"
+            alt=""
+            fetchpriority="high">
+
+        <div class="cover"></div>
+
+        <!-- ENVELOPE -->
+
+        <div class="envelope">
+
+            <img
+                class="behind"
+                src="./BEHIND%20LETTER.png"
+                alt="">
+
+            <div class="intro-extension"></div>
+
+            <div class="flap">
+                <img
+                    src="./FRONT%20FLAP.png"
+                    alt="">
+            </div>
+
+            <!-- Tulisan yang berubah sesuai ?to=Nama%20Tamu dari Google Sheets. -->
+            <div class="guest-recipient" aria-label="Penerima undangan">
+                <span class="guest-intro">DEAR,</span>
+                <span class="guest-name">MR. / MRS. / MS.</span>
+            </div>
+
+            <div class="paper-mask">
+                <img
+                    class="card"
+                    src="./invitation.png"
+                    alt="Abram and Michelle wedding invitation">
+            </div>
+
+            <img
+                class="front"
+                src="./FRONT%20POCKET.png"
+                alt="">
+
+            <button
+                class="seal"
+                type="button"
+                aria-label="Open the envelope"
+                disabled>
+
+                <img
+                    src="./WAX%20SEAL.png"
+                    alt="Wax seal">
+
+            </button>
+
+        </div>
+
+        <!-- INVITATION LINK -->
+
+        <a
+            class="continue-link"
+            href="https://talitulip-s.my.canva.site/safira-and-steven"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open the wedding invitation in a new tab"
+            hidden>
+        </a>
+
+        <!-- TWO LINE TEXT -->
+
+        <p class="continue-hint" hidden>
+            <span>Tap to Open</span>
+        </p>
+
+    </div>
+
+</main>
+
+<!-- MUSIC -->
+
+<audio
+    id="music"
+    src="./musik.mp3"
+    preload="auto"
+    loop
+    playsinline>
+</audio>
+
+<button
+    class="music-toggle"
+    type="button"
+    aria-label="Play music"
+    hidden>
+    Play music
+</button>
+
+<!-- EMPTY STATUS -->
+<p class="status" role="status" aria-live="polite"></p>
+
+<script>
+(() => {
+    'use strict';
+
+    /*
+      MODE 1: New tab immediately
+      MODE 2: New tab after animation
+      MODE 3: Tap invitation after animation
+    */
+
+    const MODE = 3;
+
+    const W = 1080;
+    const H = 1920;
+
+    const ENVELOPE_W = 900;
+    const CARD_W = 650;
+
+    const DESTINATION =
+        'https://talitulip-s.my.canva.site/safira-and-steven';
+
+    const EASE = 'cubic-bezier(.45,0,.2,1)';
+    const ENVELOPE_DROP = 360;
+
+    const CLOSED =
+        'translateY(-970px) scale(3.1)';
+
+    const OPEN =
+        'translateY(0px) scale(1)';
+
+    const frame = document.querySelector('.frame');
+    const stage = frame.querySelector('.stage');
+
+    const seal = stage.querySelector('.seal');
+    const guestNameElement = stage.querySelector('.guest-name');
+    const status = document.querySelector('.status');
+
+    const music = document.querySelector('#music');
+    const musicButton =
+        document.querySelector('.music-toggle');
+
+    let mirror = null;
+    let busy = false;
+
+    let bodyH = 667;
+    let closedH = 790;
+    let cardH = 1155;
+    let startY = 200;
+
+    let destinationTab = null;
+    let destinationScene = null;
+    let destinationMirror = null;
+
+    /* NAMA TAMU DARI URL (TAUTAN GOOGLE SHEETS)
+       Contoh: ?to=Maria%20Theresia
+       Tanpa parameter, sapaan universal tetap tampil. */
+
+    function getGuestName() {
+        const params = new URLSearchParams(window.location.search);
+        const keys = ['to', 'nama', 'guest', 'name', 'kepada'];
+
+        for (const key of keys) {
+            const value = params.get(key);
+            if (value && value.trim()) {
+                // textContent (di bawah) mencegah nama diperlakukan sebagai HTML.
+                return value.replace(/[\u0000-\u001F\u007F]/g, ' ')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+        }
+        return 'MR. / MRS. / MS.';
+    }
+
+    function fitGuestName() {
+        // Batas tinggi melindungi detail renda di bawah tulisan.
+        // Nama otomatis dibungkus; ukuran turun bila lebih dari tiga baris.
+        // Jika backdrop desktop sudah dikloning, ukur juga teksnya.
+        document.querySelectorAll('.guest-name').forEach(name => {
+            const maxHeight = 66;
+            const isDefault = name.textContent.trim() === 'MR. / MRS. / MS.';
+            name.style.letterSpacing = isDefault ? '0.5px' : '0.5px';
+
+            // Keep the placeholder visibly larger; only real guest names use auto-fit.
+            if (isDefault) {
+                name.style.fontSize = '28px';
+                name.style.lineHeight = '1';
+                return;
+            }
+
+            for (let fontSize = 24; fontSize >= 10; fontSize -= 0.5) {
+                name.style.fontSize = fontSize + 'px';
+                const lineHeight = parseFloat(getComputedStyle(name).lineHeight);
+                if (name.scrollHeight <= Math.min(maxHeight, lineHeight * 3 + 1)
+                    && name.scrollWidth <= name.clientWidth + 1) break;
+            }
+            // For exceptionally long names, keep the entire text within the safe area.
+            let size = parseFloat(name.style.fontSize);
+            while ((name.scrollHeight > maxHeight || name.scrollWidth > name.clientWidth + 1) && size > 2) {
+                size -= 0.25;
+                name.style.fontSize = size + 'px';
+            }
+        });
+    }
+
+    guestNameElement.textContent = getGuestName();
+    document.fonts.ready.then(fitGuestName);
+    fitGuestName();
+
+    /* SCENES */
+
+    function scenes() {
+        const result = mirror
+            ? [stage, mirror]
+            : [stage];
+
+        if (
+            destinationTab &&
+            !destinationTab.closed &&
+            destinationScene
+        ) {
+            result.push(destinationScene);
+
+            if (destinationMirror) {
+                result.push(destinationMirror);
+            }
+        }
+
+        return result;
+    }
+
+    /* RESPONSIVE RESIZE */
+
+    function resize() {
+        const width =
+            document.documentElement.clientWidth;
+
+        const height = window.innerHeight;
+
+        const scale = Math.min(
+            width / W,
+            height / H
+        );
+
+        frame.style.width = W * scale + 'px';
+        frame.style.height = H * scale + 'px';
+
+        stage.style.transform =
+            `translate(-50%,-50%) scale(${scale})`;
+
+        if (mirror) {
+            const fill = Math.max(
+                (width + 90) / W,
+                (height + 90) / H
+            ) * 1.06;
+
+            mirror.style.transform =
+                `translate(-50%,-50%) scale(${fill})`;
+        }
+    }
+
+    function resizeDestination() {
+        try {
+            if (
+                !destinationTab ||
+                destinationTab.closed ||
+                !destinationScene
+            ) return;
+
+            const width = destinationTab.innerWidth;
+            const height = destinationTab.innerHeight;
+
+            const fit = Math.min(
+                width / W,
+                height / H
+            );
+
+            const targetFrame =
+                destinationScene.parentElement;
+
+            targetFrame.style.width = W * fit + 'px';
+            targetFrame.style.height = H * fit + 'px';
+
+            destinationScene.style.transform =
+                `translate(-50%,-50%) scale(${fit})`;
+
+            if (destinationMirror) {
+                const fill = Math.max(
+                    (width + 90) / W,
+                    (height + 90) / H
+                ) * 1.06;
+
+                destinationMirror.style.transform =
+                    `translate(-50%,-50%) scale(${fill})`;
+            }
+
+        } catch (error) {}
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    /* MUSIC */
+
+    function updateMusicButton() {
+        musicButton.textContent = music.paused
+            ? 'Play music'
+            : 'Pause music';
+
+        musicButton.setAttribute(
+            'aria-label',
+            musicButton.textContent
+        );
+
+        musicButton.setAttribute(
+            'aria-pressed',
+            String(!music.paused)
+        );
+    }
+
+    function startMusic() {
+        musicButton.hidden = false;
+
+        music.play()
+            .then(updateMusicButton)
+            .catch(() => {
+                updateMusicButton();
+
+                if (music.error) {
+                    status.textContent =
+                        'Music could not load. Please check musik.mp3.';
+                }
+            });
+    }
+
+    music.addEventListener(
+        'play',
+        updateMusicButton
+    );
+
+    music.addEventListener(
+        'pause',
+        updateMusicButton
+    );
+
+    musicButton.addEventListener('click', () => {
+        if (music.paused) {
+            startMusic();
+        } else {
+            music.pause();
+        }
+    });
+
+    /* ANIMATION HELPER */
+
+    function animate(selector, keyframes, options) {
+        return Promise.all(
+            scenes().map(scene =>
+                scene.querySelector(selector).animate(
+                    keyframes,
+                    {
+                        fill: 'forwards',
+                        easing: EASE,
+                        ...options
+                    }
+                ).finished
+            )
+        );
+    }
+
+    /* IMAGE LOADER */
+
+    function loadImage(image) {
+        return new Promise((resolve, reject) => {
+
+            const done = () =>
+                image.naturalWidth
+                    ? resolve()
+                    : reject(
+                        new Error(
+                            image.getAttribute('src')
+                        )
+                    );
+
+            if (image.complete) {
+                done();
+                return;
+            }
+
+            image.addEventListener(
+                'load',
+                done,
+                { once: true }
+            );
+
+            image.addEventListener(
+                'error',
+                () => reject(
+                    new Error(image.getAttribute('src'))
+                ),
+                { once: true }
+            );
+        });
+    }
+
+    /* PREPARE SCENE */
+
+    async function prepare() {
+        try {
+            await Promise.all(
+                [...stage.querySelectorAll('img')]
+                    .map(loadImage)
+            );
+
+            const front = stage.querySelector('.front');
+            const flap = stage.querySelector('.flap img');
+            const card = stage.querySelector('.card');
+
+            bodyH =
+                ENVELOPE_W *
+                front.naturalHeight /
+                front.naturalWidth;
+
+            const flapH =
+                ENVELOPE_W *
+                flap.naturalHeight /
+                flap.naturalWidth;
+
+            cardH =
+                CARD_W *
+                card.naturalHeight /
+                card.naturalWidth;
+
+            closedH = Math.max(
+                bodyH,
+                (H + 330) / 3.1 + 45
+            );
+
+            frame.style.backgroundColor = '#e9e4da';
+
+            stage.querySelector('.envelope')
+                .style.height = closedH + 'px';
+
+            seal.style.top =
+                (
+                    15 +
+                    flapH * .87 +
+                    28 -
+                    ENVELOPE_DROP / 3.1 +
+                    15 -
+                    12
+                ) + 'px';
+
+            startY = bodyH * .32;
+
+            card.style.top =
+                (
+                    3200 -
+                    bodyH +
+                    28 +
+                    startY
+                ) + 'px';
+
+            if (window.innerWidth > 600) {
+
+                mirror = stage.cloneNode(true);
+
+                mirror.querySelectorAll('button,a')
+                    .forEach(element => {
+                        element.tabIndex = -1;
+                    });
+
+                document.querySelector('.backdrop')
+                    .append(mirror);
+            }
+
+            resize();
+            fitGuestName();
+
+            await new Promise(resolve =>
+                requestAnimationFrame(() =>
+                    requestAnimationFrame(resolve)
+                )
+            );
+
+            if (mirror) {
+                mirror.classList.add('is-ready');
+            }
+
+            stage.classList.add('is-ready');
+            seal.disabled = false;
+
+        } catch (error) {
+            status.textContent =
+                'Could not load ' +
+                decodeURIComponent(error.message) +
+                '. Check the filename and reload.';
+        }
+    }
+
+    /* OPTIONAL NEW TAB */
+
+    function openAnimationTab() {
+
+        try {
+            destinationTab = window.open(
+                'about:blank',
+                '_blank'
+            );
+        } catch (error) {}
+
+        if (!destinationTab) {
+            status.textContent =
+                'Please allow pop-ups for this invitation and reload.';
+
+            return false;
+        }
+
+        try {
+            const doc = destinationTab.document;
+
+            doc.open();
+
+            doc.write(
+                '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>The Wedding of Abram and Michelle</title></head><body></body></html>'
+            );
+
+            doc.close();
+
+            const base = doc.createElement('base');
+
+            base.href =
+                new URL('.', location.href).href;
+
+            doc.head.append(base);
+
+            const style = doc.createElement('style');
+
+            style.textContent =
+                document.querySelector('style')
+                    .textContent;
+
+            doc.head.append(style);
+
+            const blur = doc.createElement('div');
+
+            blur.className = 'backdrop';
+
+            blur.setAttribute('aria-hidden', 'true');
+            blur.setAttribute('inert', '');
+
+            destinationMirror = doc.importNode(
+                stage, true
+            );
+
+            blur.append(destinationMirror);
+            doc.body.append(blur);
+
+            const copiedFrame = doc.importNode(
+                frame, true
+            );
+
+            doc.body.append(copiedFrame);
+
+            destinationScene =
+                copiedFrame.querySelector('.stage');
+
+            doc.querySelectorAll('button')
+                .forEach(button => {
+                    button.disabled = true;
+                    button.tabIndex = -1;
+                });
+
+            destinationTab.addEventListener(
+                'resize',
+                resizeDestination
+            );
+
+            resizeDestination();
+
+        } catch (error) {
+            destinationScene = null;
+            destinationMirror = null;
+        }
+
+        return true;
+    }
+
+    /* CONTINUE BUTTON */
+
+    function enableContinue() {
+        stage.querySelector(
+            '.continue-link'
+        ).hidden = false;
+
+        stage.querySelector(
+            '.continue-hint'
+        ).hidden = false;
+
+        status.textContent = '';
+    }
+
+    /* FINISH ANIMATION */
+
+    function finishInvitation() {
+
+        if (MODE === 1) {
+
+            if (
+                destinationTab &&
+                !destinationTab.closed
+            ) {
+                try {
+                    destinationTab.location.replace(
+                        DESTINATION
+                    );
+
+                    destinationTab.focus();
+
+                } catch (error) {
+                    status.textContent =
+                        'Could not open the invitation tab.';
+                }
+
+            } else {
+                status.textContent =
+                    'The invitation tab was closed.';
+            }
+
+            destinationScene = null;
+            destinationMirror = null;
+
+            return;
+        }
+
+        if (MODE === 3) {
+            enableContinue();
+            return;
+        }
+
+        let tab = null;
+
+        try {
+            tab = window.open(
+                DESTINATION,
+                '_blank'
+            );
+        } catch (error) {}
+
+        if (tab) {
+            try {
+                tab.opener = null;
+            } catch (error) {}
+
+            status.textContent = '';
+
+        } else {
+            enableContinue();
+        }
+    }
+
+    /* OPEN ENVELOPE */
+
+    async function openInvitation() {
+
+        if (busy || seal.disabled) return;
+
+        status.textContent = '';
+
+        startMusic();
+
+        if (
+            MODE === 1 &&
+            !openAnimationTab()
+        ) return;
+
+        busy = true;
+        seal.disabled = true;
+
+        const reduced = matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        const time = ms =>
+            ms * (reduced ? .15 : 1);
+
+        try {
+
+            /* WAX SEAL DAN NAMA TAMU HILANG BERSAMA-SAMA */
+
+            await Promise.all([
+                animate(
+                    '.seal',
+                    [
+                        { opacity: 1, transform: 'scale(1)' },
+                        { opacity: 0, transform: 'scale(.88) translateY(15px)' }
+                    ],
+                    { duration: time(650) }
+                ),
+                animate(
+                    '.guest-recipient',
+                    [
+                        { opacity: 1 },
+                        { opacity: 0 }
+                    ],
+                    { duration: time(650) }
+                )
+            ]);
+
+            /* OPEN ENVELOPE */
+
+            await Promise.all([
+
+                animate(
+                    '.cover',
+                    [
+                        { opacity: 1 },
+                        { opacity: 0 }
+                    ],
+                    {
+                        duration: time(2200)
+                    }
+                ),
+
+                animate(
+                    '.intro-extension',
+                    [
+                        { opacity: 1 },
+                        { opacity: 0 }
+                    ],
+                    {
+                        duration: time(2200)
+                    }
+                ),
+
+                animate(
+                    '.envelope',
+                    [
+                        {
+                            transform: CLOSED,
+                            height: closedH + 'px'
+                        },
+                        {
+                            transform: OPEN,
+                            height: bodyH + 'px'
+                        }
+                    ],
+                    {
+                        duration: time(2500)
+                    }
+                )
+
+            ]);
+
+            /* OPEN FLAP */
+
+            await animate(
+                '.flap',
+                [
+                    {
+                        transform: 'scaleY(1)',
+                        offset: 0
+                    },
+                    {
+                        transform: 'scaleY(0)',
+                        offset: .5
+                    },
+                    {
+                        transform: 'scaleY(-1)',
+                        offset: 1
+                    }
+                ],
+                {
+                    duration: time(2400)
+                }
+            );
+
+            scenes().forEach(scene =>
+                scene.querySelector('.envelope')
+                    .classList.add('is-open')
+            );
+
+            /* REVEAL PAPER */
+
+            await animate(
+                '.paper-mask',
+                [
+                    { opacity: 0 },
+                    { opacity: 1 }
+                ],
+                {
+                    duration: time(500)
+                }
+            );
+
+            const lift =
+                startY + cardH + 30;
+
+            const slide = Math.max(
+                180,
+                cardH + 30 + 180 - 1000
+            );
+
+            await Promise.all([
+
+                animate(
+                    '.card',
+                    [
+                        {
+                            transform: 'translateY(0)'
+                        },
+                        {
+                            transform:
+                                `translateY(-${lift}px)`
+                        }
+                    ],
+                    {
+                        duration: time(3900)
+                    }
+                ),
+
+                animate(
+                    '.envelope',
+                    [
+                        {
+                            transform: OPEN
+                        },
+                        {
+                            transform:
+                                `translateY(${slide}px) scale(1)`
+                        }
+                    ],
+                    {
+                        duration: time(3900)
+                    }
+                )
+
+            ]);
+
+            /* PREPARE PAPER ZOOM */
+
+            const floating = scenes().map(scene => {
+
+                const image =
+                    scene.querySelector('.card');
+
+                const box =
+                    image.getBoundingClientRect();
+
+                const parent =
+                    scene.getBoundingClientRect();
+
+                const scale =
+                    parent.width / W;
+
+                return {
+                    scene,
+                    image,
+                    x: (box.left - parent.left) / scale,
+                    y: (box.top - parent.top) / scale
+                };
+            });
+
+            floating.forEach(
+                ({ scene, image, x, y }) => {
+
+                    image.getAnimations()
+                        .forEach(animation =>
+                            animation.cancel()
+                        );
+
+                    scene.append(image);
+
+                    Object.assign(
+                        image.style,
+                        {
+                            left: '0px',
+                            top: '0px',
+                            width: CARD_W + 'px',
+                            zIndex: '12',
+                            transformOrigin: '0 0',
+                            transform:
+                                `translate3d(${x}px,${y}px,0)`
+                        }
+                    );
+                }
+            );
+
+            /* ZOOM INVITATION */
+
+            const ratio = cardH / CARD_W;
+
+            const finalW = Math.max(
+                W,
+                H / ratio
+            ) * 1.06;
+
+            const finalH = finalW * ratio;
+
+            const finalX = (W - finalW) / 2;
+            const finalY = (H - finalH) / 2;
+
+            const zoom = finalW / CARD_W;
+
+            await Promise.all(
+                floating.map(({ image, x, y }) =>
+                    image.animate(
+                        [
+                            {
+                                transform:
+                                    `translate3d(${x}px,${y}px,0) scale(1)`
+                            },
+                            {
+                                transform:
+                                    `translate3d(${finalX}px,${finalY}px,0) scale(${zoom})`
+                            }
+                        ],
+                        {
+                            duration: time(2800),
+                            easing: EASE,
+                            fill: 'forwards'
+                        }
+                    ).finished
+                )
+            );
+
+            finishInvitation();
+
+        } catch (error) {
+            finishInvitation();
+        }
+    }
+
+    seal.addEventListener(
+        'click',
+        openInvitation
+    );
+
+    /* INITIALIZE */
+
+    prepare();
+
+})();
+</script>
+
+</body>
+</html>
